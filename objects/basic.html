@@ -1,26 +1,101 @@
-<html>
-  <head>
-    <title>
+[<html>
+  <head><title>
+ROCK PAPER SCISSOR
+  </title>
+  <link rel="stylesheet" href="style.css"></head>
 
-    </title>
-  </head>
   <body>
+    <header>
+      <h1><center>
+        WELCOME IN ROCK PAPER SCISSOR GAME !!!
+      </center></h1>
+    </header>
+    <div>
+      <button onclick="
+     
+     playgame('rock');
+      ">
+        
+        ROCK
+        </button>
+        
+        <button onclick="
+      
 
+   playgame('paper');
+    ">
+        PAPER
+      </button>
+      <button onclick="
+  
+
+      playgame('scissor');
+
+    ">
+        SCISSOR
+      </button>
+    </div>
+<script>
+  function playgame(playmove){
+  const computerMove=pickmove();
+  let result='';
+  if(playmove==='rock'){
+    if (computerMove === 'rock') {
+        result = 'Tie.';
+      } else if (computerMove === 'paper') {
+        result = 'You lose.';
+      } else if (computerMove === 'scissor') {
+        result = 'You win.';
+      }
+
+      
+  }
+   if(playmove==='scissor'){
+
+      if (computerMove === 'rock') {
+        result = 'you lose.';
+      } else if (computerMove === 'paper') {
+        result = 'You win.';
+      } else if (computerMove === 'scissor') {
+        result = 'tie.';
+      }
+
+      
+  }
+
+  if(playmove==='paper'){
+
+  
+
+      if (computerMove === 'rock') {
+        result = 'you win.';
+      } else if (computerMove === 'paper') {
+        result = 'tie.';
+      } else if (computerMove === 'scissor') {
+        result = 'You lose .';
+      }
+
+  }
+  alert(`Computer move: ${computerMove}
+Your move: ${playmove}
+Result: ${result}`);
+
+console.log(result);
+}
+
+function pickmove(){
+   const  randomNumber = Math.random();
+     
+
+      if (randomNumber >= 0 && randomNumber < 1/3) {
+        computerMove = 'rock';
+      } else if (randomNumber >= 1/3 && randomNumber < 2/3) {
+        computerMove = 'paper';
+      } else if (randomNumber >= 2/3 && randomNumber < 1) {
+        computerMove = 'scissor';
+      }
+return computerMove;
+}
+</script>
   </body>
-  <script>
-    const product={
-      name:'gourav',
-      age:18,
-    }
-    console.log(product.name);
-    console.log(product.age);
-    product.name='Gourav';
-    console.log(product.name);
-    // add an element outside object
-    product.productname="kakau";
-    console.log(product);
-    // remove an add element
-    delete product.productname;
-    console.log(product);
-  </script>
-</html>
+</html>]
