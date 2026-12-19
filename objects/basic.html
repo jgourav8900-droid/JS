@@ -36,24 +36,31 @@ ROCK PAPER SCISSOR
       </button>
     </div>
 <script>
+  const score={
+    win:0,
+tie:0,
+    lose:0,
+
+  };
   function playgame(playmove){
   const computerMove=pickmove();
   let result='';
   if(playmove==='rock'){
     if (computerMove === 'rock') {
-        result = 'Tie.';
+        result = 'tie.';
       } else if (computerMove === 'paper') {
         result = 'You lose.';
       } else if (computerMove === 'scissor') {
         result = 'You win.';
       }
 
+
       
   }
    if(playmove==='scissor'){
 
       if (computerMove === 'rock') {
-        result = 'you lose.';
+        result = 'You lose.';
       } else if (computerMove === 'paper') {
         result = 'You win.';
       } else if (computerMove === 'scissor') {
@@ -68,21 +75,32 @@ ROCK PAPER SCISSOR
   
 
       if (computerMove === 'rock') {
-        result = 'you win.';
+        result = 'You win.';
       } else if (computerMove === 'paper') {
         result = 'tie.';
       } else if (computerMove === 'scissor') {
-        result = 'You lose .';
+        result = 'You lose.';
       }
 
   }
-  alert(`Computer move: ${computerMove}
-Your move: ${playmove}
-Result: ${result}`);
+  
+  if (result === "You win.") {
+  score.win++;
+}
+else if (result === "You lose.") {
+  score.lose++;
+}
+else if (result === "tie.") {
+  score.tie++;
+}
+  alert(`Computer move: ${computerMove},
+Your move: ${playmove},
+Result: ${result}, win:${score.win}, lose:${score.lose}, tie:${score.tie}` );
 
 console.log(result);
-}
 
+  }
+  let computerMove='';
 function pickmove(){
    const  randomNumber = Math.random();
      
@@ -98,4 +116,4 @@ return computerMove;
 }
 </script>
   </body>
-</html>]
+</html>
